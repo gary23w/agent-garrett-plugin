@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "agent-garrett": {
+      "type": "streamable-http",
+      "url": "https://api.garrettstimpson.ca/plugins/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {"type": "oauth", "client": {"mode": "dcr"}, "baseScopes": ["mcp:use"], "resource": "https://api.garrettstimpson.ca/plugins/mcp"}
+        }
+      }
+    }
+  }
+}

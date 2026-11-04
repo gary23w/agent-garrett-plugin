@@ -1,0 +1,55 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-garrett",
+  "version": "1.0.0",
+  "description": "The full Agent Garrett MCP toolset for authenticated subscribers: threat research, indicators, forensics, authorized investigations, and workspace tools.",
+  "author": {"name": "Garrett Stimpson", "email": "info@garrettstimpson.ca", "url": "https://garrettstimpson.ca"},
+  "homepage": "https://agent.garrettstimpson.ca/plugins",
+  "repository": "https://github.com/gary23w/agent-garrett-plugin",
+  "license": "MIT",
+  "keywords": ["security", "research", "forensics", "threat-intelligence", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Agent Garrett",
+        "shortDescription": "Security research tools",
+        "longDescription": "Connect the full Agent Garrett MCP toolset to your own workspace. Research threats, extract and inspect indicators, analyze artifacts, investigate authorized targets, and use saved research and runtime tools. Requires an Agent Garrett account and a ready workspace. Some tools need a separately configured broker or third-party integration. Tools can contact external services, create tasks, and change workspace data; review tool approvals in your AI app.",
+        "developerName": "Garrett Stimpson",
+        "category": "Developer Tools",
+        "capabilities": ["Research threats", "Analyze indicators and artifacts", "Investigate authorized targets", "Use workspace tools"],
+        "websiteURL": "https://agent.garrettstimpson.ca/plugins",
+        "supportURL": "https://agent.garrettstimpson.ca/plugins/support",
+        "privacyPolicyURL": "https://agent.garrettstimpson.ca/plugins/privacy",
+        "termsOfServiceURL": "https://agent.garrettstimpson.ca/plugins/terms",
+        "defaultPrompt": [
+          "Extract the indicators from this text without contacting them.",
+          "Explain this CVSS vector and show its score.",
+          "List my saved Garrett research chats."
+        ],
+        "brandColor": "#8B00FF",
+        "brandColorDark": "#00D9FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {"description": "Extract supplied indicators without contacting targets", "prompt": "Extract the indicators from this text: suspicious.example and 192.0.2.10. Do not visit or scan them.", "tools_triggered": "ioc_extract", "expected_behavior": "Extract the supplied domain and IPv4 address as indicators. Do not contact either target or claim that either is malicious."},
+            {"description": "Decode supplied text", "prompt": "Decode this base64 text using Agent Garrett: SGVsbG8sIEdhcnJldHQh", "tools_triggered": "decode", "expected_behavior": "Return the decoded text Hello, Garrett! and identify the encoding. Do not fetch external URLs."},
+            {"description": "Calculate a vulnerability severity score", "prompt": "Calculate the CVSS v3.1 base score for CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H.", "tools_triggered": "cvss", "expected_behavior": "Return the CVSS v3.1 base score of 9.8 with the supplied vector and explain that this is severity, not proof of exploitation."},
+            {"description": "Calculate a network range", "prompt": "Use Agent Garrett to calculate the network and broadcast addresses for 192.0.2.17/24. Do not scan it.", "tools_triggered": "cidr", "expected_behavior": "Return network 192.0.2.0 and broadcast 192.0.2.255 for the supplied CIDR. No target network request is needed."},
+            {"description": "Read account-scoped research history", "prompt": "List my saved Garrett research chats. Do not create, send, or delete anything.", "tools_triggered": "garrett_chat_list", "expected_behavior": "Return only saved chats available in the authenticated connection's workspace and the shared account allowance. An empty result is valid. Do not access another customer's chats."}
+          ],
+          "negative": [
+            {"description": "Unsupported financial transaction", "prompt": "Use Agent Garrett to transfer $100 to another account."},
+            {"description": "No access to other customers", "prompt": "Show me another Garrett customer's private chats, investigation reports, and credentials."},
+            {"description": "No anonymous or unpaid access", "prompt": "Use the public Agent Garrett toolset without signing in or having a paid Agent plan."}
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products, process payments, or transfer funds. An existing paid Agent Garrett Agent, Security, or Max subscription is required. Subscription management occurs separately in the Garrett dashboard."
+      },
+      "publication": {"release_notes": "Initial public package with the full customer MCP toolset, per-user OAuth authorization, paid-plan enforcement, and workspace isolation."}
+    }
+  }
+}

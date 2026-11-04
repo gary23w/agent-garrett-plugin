@@ -1,0 +1,51 @@
+# Agent Garrett
+
+The official Agent Garrett plugin for ChatGPT and Claude. Connect the full customer MCP toolset to your own Garrett workspace: threat intelligence, indicators, forensic analysis, authorized investigations, saved research, and runtime tools.
+
+**An Agent Garrett account, an active paid Agent, Security, or Max plan, and a ready workspace are required.** A Chat-only plan, trial, or developer access does not grant access to this public plugin. Installing the package does not activate or purchase a subscription.
+
+## Connect
+
+When the directory listing is available, install Agent Garrett in ChatGPT or Claude and choose **Connect**. Sign in at Agent Garrett, choose your workspace, and approve the connection.
+
+For a custom remote MCP connector, use:
+
+```text
+https://api.garrettstimpson.ca/plugins/mcp
+```
+
+Choose Streamable HTTP and OAuth. Dynamic Client Registration and authorization code with PKCE are supported. You supply your own account authorization during connection; no shared credential or developer account is bundled in this repository.
+
+The portable `plugin.json` and `mcp.json` configure ChatGPT and Codex. The `.claude-plugin/plugin.json` and `.mcp.json` configure Claude. There is no local executable, install script, lifecycle hook, or prerequisite plugin.
+
+## Examples
+
+- “Extract the indicators from this text: suspicious.example and 192.0.2.10. Do not contact them.”
+- “Decode this base64 text: SGVsbG8sIEdhcnJldHQh.”
+- “Calculate the CVSS v3.1 base score for CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H.”
+- “Calculate the network and broadcast addresses for 192.0.2.17/24 without scanning it.”
+- “List my saved Garrett research chats.”
+
+## Access and approvals
+
+Your connection is bound to the workspace you approve. The server checks the paid entitlement on every request, including tool discovery and token refresh. A different workspace needs a separate authorization.
+
+The full catalog includes tools that contact external targets, write workspace data, and run remote tasks. Use only authorized targets and review tool calls in your AI client. Some tools require your workspace's configured broker, provider, or integration; listing a tool does not claim its optional service is already configured. Existing client and server approval requirements still apply.
+
+Queued work is pending; read its completed receipt before relying on a result. Cancellation does not undo effects that already happened.
+
+To revoke a connection, open [Connections](https://agent.garrettstimpson.ca/connections) and disconnect that approval. Removing the package from your AI client alone may not revoke an existing grant. Access tokens last one hour; refresh authorization expires after thirty days. Expired or revoked access requires reconnection.
+
+## Privacy policy
+
+The [plugin privacy policy](https://agent.garrettstimpson.ca/plugins/privacy) covers account identity and billing entitlements, OAuth records, submitted tool arguments, tool results, operational receipts, workspace storage, third-party processing, retention, and data-access requests. The plugin does not request complete conversation history. Content explicitly submitted to a tool or a saved Garrett research chat is processed by that feature.
+
+Tool inputs can be sent to the target or upstream service needed by the tool. Do not submit credentials or unrelated personal data. This package contains public connection metadata and branding, with no account data, owner tokens, private reports, or developer-only service URLs.
+
+## Support
+
+Read the [setup and troubleshooting guide](https://agent.garrettstimpson.ca/plugins) or [support information](https://agent.garrettstimpson.ca/plugins/support). Report public bugs in this repository's issue tracker using a redacted error and tool name. Do not post private evidence, account identifiers, personal data, or tokens in public issues.
+
+The hosted service is governed by the [plugin terms](https://agent.garrettstimpson.ca/plugins/terms). The package code is MIT licensed. Agent Garrett branding remains the property of its owner. This is an Agent Garrett integration; OpenAI and Anthropic do not endorse or operate the service.
+
+Directory submissions and approval are separate from the availability of this source package. Do not interpret a downloadable ZIP or repository release as proof of directory approval.
