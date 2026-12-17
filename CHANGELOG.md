@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- The Claude files are also published on the `claude` branch, which holds only what Claude's plugin directory reads.
+
 ## 1.1.2
 
 - Changelog wording only.

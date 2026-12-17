@@ -31,7 +31,7 @@ https://api.garrettstimpson.ca/plugins/mcp
 
 Choose Streamable HTTP and OAuth. Dynamic Client Registration and authorization code with PKCE are supported. You supply your own account authorization during connection; no shared credential or developer account is bundled in this repository.
 
-The portable `plugin.json` and `mcp.json` configure ChatGPT and Codex. The `.claude-plugin/plugin.json` and `.mcp.json` configure Claude, and the `skills` folder holds the Claude skills. There is no local executable, install script, lifecycle hook, or prerequisite plugin.
+The portable `plugin.json` and `mcp.json` configure ChatGPT and Codex. The `.claude-plugin/plugin.json` and `.mcp.json` configure Claude, and the `skills` folder holds the Claude skills. The `claude` branch of this repository holds only the Claude files, and Claude's plugin directory reads that branch. There is no local executable, install script, lifecycle hook, or prerequisite plugin.
 
 ## Claude skills
 
