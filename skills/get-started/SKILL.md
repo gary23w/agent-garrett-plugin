@@ -29,15 +29,15 @@ Call the `garrett_profile` tool on the `agent-garrett` server.
 
 ### 1. Create the account
 
-Open [agent.garrettstimpson.ca/login](https://agent.garrettstimpson.ca/login) and sign in or create an account.
+Open Agent Garrett's sign-in page and sign in or create an account. Choosing **Connect** in Claude opens that page, and this plugin's README links to it under "What you need".
 
 ### 2. Subscribe to a paid plan
 
-Open [agent.garrettstimpson.ca/dashboard#choose-plan](https://agent.garrettstimpson.ca/dashboard#choose-plan) and choose Agent, Security, or Max. The price and renewal terms are shown there and at checkout. Do not quote a price yourself. Payment happens on Agent Garrett's checkout page. This plugin cannot buy, change or cancel a subscription.
+In the Agent Garrett dashboard, open **Choose a plan** and choose Agent, Security, or Max. The price and renewal terms are shown there and at checkout. Do not quote a price yourself. Payment happens on Agent Garrett's checkout page. This plugin cannot buy, change or cancel a subscription.
 
 ### 3. Have a ready workspace
 
-Open [agent.garrettstimpson.ca/connections](https://agent.garrettstimpson.ca/connections). If no workspace is listed, choose **Create workspace** and wait until it is ready.
+Open the **Connections** page of the Agent Garrett dashboard. If no workspace is listed, choose **Create workspace** and wait until it is ready.
 
 ### 4. Connect from Claude
 
@@ -70,5 +70,5 @@ An approval renews itself for thirty days. After that, or after the person disco
 - Never ask for a password, card number, token or sign-in code. Sign-in and payment happen only on Agent Garrett's own pages.
 - Do not state prices, discounts or how likely an approval is.
 - Do not say a step is done until `garrett_profile` or the person confirms it.
-- To end a connection, the person opens [agent.garrettstimpson.ca/connections](https://agent.garrettstimpson.ca/connections) and disconnects it. Removing the plugin from Claude may not end an approval that already exists.
-- Setup help and support: [agent.garrettstimpson.ca/plugins](https://agent.garrettstimpson.ca/plugins) and [agent.garrettstimpson.ca/plugins/support](https://agent.garrettstimpson.ca/plugins/support).
+- To end a connection, the person opens the **Connections** page of the Agent Garrett dashboard and disconnects it. Removing the plugin from Claude may not end an approval that already exists.
+- Do not type or guess a web address for Agent Garrett. Choosing **Connect** opens the sign-in page directly, and every page, with setup help and support, is linked from this plugin's README and its directory listing.

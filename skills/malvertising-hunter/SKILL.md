@@ -32,7 +32,7 @@ This rule is strict and has no exceptions.
 Inside the workspace:
 
 - `gary_adharvest` captures one live search page in the remote workspace and extracts the visibly labelled ads. It saves the hashed page source, a screenshot and network metadata in the workspace, and clicks no ad.
-- `gary_adbrowserprobe` opens one public landing page in a remote browser and records redirects, requests, a screenshot and the page source. It fills no form, downloads nothing and bypasses no gate.
+- `gary_adbrowserprobe` opens one public landing page in a remote browser and records redirects, requests, a screenshot and the page source. It fills no form, fetches no file and bypasses no gate.
 - Stop at CAPTCHAs and security gates. Pivot to another authorized public source or vantage instead of getting around them.
 
 ## Analyze before contacting targets
@@ -51,14 +51,14 @@ Start with a freshly observed, clearly marked ad.
 
 1. Preserve the creative, and resolve redirects only in the remote workspace: `gary_adbrowserprobe`, `unshorten` and `http_headers`.
 2. Compare the advertiser and the destination with the official service being imitated.
-3. Inspect the landing page: forms, permission requests, scripts and downloads. `urlscan_report` and `urlquery_report` read existing public scan reports.
-4. Preserve any installer, extension or script with `file_analyze`. Inspect it with `stored_sample_inspect`, `reverse_analyze` and `yara_scan`, and record its hashes. The analysis is static.
+3. Inspect the landing page: forms, permission requests, scripts and the files it offers. `urlscan_report` and `urlquery_report` read existing public scan reports.
+4. Preserve any setup program, extension or script with `file_analyze`. Inspect it with `stored_sample_inspect`, `reverse_analyze` and `yara_scan`, and record its hashes. The analysis is static.
 5. Record persistence, browser or search changes, collection behavior and outbound destinations where the evidence shows them.
 6. Connect the infrastructure with `rdap_domain`, `dns_records`, `asn_info`, `cert_ct`, `favicon_hash` and `wayback`.
 
 ## Say only what the evidence supports
 
-- Distinguish potentially unwanted software from adware and from spyware. Call something adware only when unwanted advertising behavior, installation or persistence is supported. Call something spyware only when code or observed behavior supports collection or exfiltration of sensitive data. Ordinary analytics is not covert collection.
+- Distinguish potentially unwanted software from adware and from spyware. Call something adware only when unwanted advertising behavior, unwanted setup on the device or persistence is supported. Call something spyware only when code or observed behavior supports collection or exfiltration of sensitive data. Ordinary analytics is not covert collection.
 - Separate code capability from observed execution, campaign association from account control, and account control from personal identity.
 - An unfamiliar domain, a paid placement or a missing blocklist entry is not a verdict.
 - Do not claim victims, successful data theft or impact without evidence.

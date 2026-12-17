@@ -13,7 +13,7 @@ Agent Garrett is a hosted, paid service, and this plugin is the connection to it
 3. **A ready workspace.** Create one under [Connections](https://agent.garrettstimpson.ca/connections) if none is listed.
 4. **Your approval of the connection.** You sign in from Claude and allow access to one workspace.
 
-Direct tool calls need one more thing: **Advanced tooling approval**. Every account is Standard until Agent Garrett's operator approves an application and a signed agreement, and a higher plan does not grant it. A Standard account reaches Garrett research chat, its saved research chats, and its own work receipts through this plugin. Apply [in your dashboard](https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel), and read [who Advanced tooling is for](https://garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/).
+Direct tool calls need one more thing: **Advanced tooling approval**. Every account is Standard until Agent Garrett's operator approves an application and a signed agreement, and a higher plan does not grant it. A Standard account reaches Garrett research chat, its saved research chats, and its own work receipts through this plugin. Apply [in your dashboard](https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel), read [who Advanced tooling is for](https://garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/), and ask for the current agreement at [info@garrettstimpson.ca](mailto:info@garrettstimpson.ca).
 
 In Claude, ask "help me get started with Agent Garrett". Claude checks which of these steps you have done and walks you through the rest.
 
@@ -23,11 +23,7 @@ When the directory listing is available, add Agent Garrett in Claude and choose 
 
 In Claude Code, open the MCP server list, choose `agent-garrett`, and start authentication. Your browser opens the same Agent Garrett sign-in and approval page.
 
-For a custom remote MCP connector, use:
-
-```text
-https://api.garrettstimpson.ca/plugins/mcp
-```
+For a custom remote MCP connector, use this address: [https://api.garrettstimpson.ca/plugins/mcp](https://api.garrettstimpson.ca/plugins/mcp)
 
 Choose Streamable HTTP and OAuth. Dynamic Client Registration and authorization code with PKCE are supported. You supply your own account authorization during connection; no shared sign-in or developer account is bundled in this plugin.
 
