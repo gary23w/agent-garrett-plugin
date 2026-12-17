@@ -77,6 +77,16 @@ Then the active checks, only against hosts in scope. Each one contacts the targe
 - When a path fails, try a materially different one. After repeated failures with nothing new, record what held and move on.
 - Avoid scanning again what has not changed.
 
+## Stay inside the plan
+
+The person's plan sets monthly allowances, and this goal has to fit inside them.
+
+- Every call through this connection counts toward the plan's monthly MCP requests, status checks included. After a research turn is accepted, work on something else, then check it. Wait at least `poll_after_ms` between checks, and never check in a tight loop.
+- Research chats use the plan's AI allowance and its saved-chat allowance. `garrett_chat_list` returns `chat_limit`. Reuse one research chat for this goal instead of creating one for each question. A workspace runs one research turn at a time and a chat holds one pending prompt, so send questions one after another.
+- Tools that run inside the container use the plan's hosted compute minutes. This goal runs mostly inside the container, so hosted compute is what it uses fastest. Before starting, ask the person how much of it they want this run to use. Stop tasks and close terminal sessions as soon as they are not needed.
+- When a call is refused because a monthly allowance is used, such as "Your monthly MCP request allowance is used", stop that kind of work. Do not retry it, and do not look for another route around it. Record the blocker, say when the allowance renews if the refusal gives a time, and carry on only with work that needs no used-up allowance.
+- If the goal as asked cannot fit in what is left, say so before starting. Do not begin work that cannot finish.
+
 ## Capture the reward
 
 A reward is a proven result inside the scope: a weakness demonstrated with reproducible evidence, an attack path connected end to end, or a control shown to hold under a real test. A scan output, a host list or an unverified scanner result does not qualify.

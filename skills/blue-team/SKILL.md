@@ -70,6 +70,16 @@ For a malware sample, a phishing page or a claim on a leak site, the `malware-hu
 - When one source of evidence runs out, ask for a materially different one. After repeated failures with nothing new, record the gap and move on.
 - Avoid repeated lookups and status checks that answer no defensive question.
 
+## Stay inside the plan
+
+The person's plan sets monthly allowances, and this goal has to fit inside them.
+
+- Every call through this connection counts toward the plan's monthly MCP requests, status checks included. After a research turn is accepted, work on something else, then check it. Wait at least `poll_after_ms` between checks, and never check in a tight loop.
+- Research chats use the plan's AI allowance and its saved-chat allowance. `garrett_chat_list` returns `chat_limit`. Reuse one research chat for this goal instead of creating one for each question. A workspace runs one research turn at a time and a chat holds one pending prompt, so send questions one after another.
+- Tools that run inside the container use the plan's hosted compute minutes. Use them when a step needs them, and stop work that is no longer needed.
+- When a call is refused because a monthly allowance is used, such as "Your monthly MCP request allowance is used", stop that kind of work. Do not retry it, and do not look for another route around it. Record the blocker, say when the allowance renews if the refusal gives a time, and carry on only with work that needs no used-up allowance.
+- If the goal as asked cannot fit in what is left, say so before starting. Do not begin work that cannot finish.
+
 ## Capture the reward
 
 A reward is a defensive result the evidence supports: an intrusion's entry point or persistence established, an incident's scope bounded, an exposure matched to the person's systems with its fix, or a detection the defenders can run. Alert counts, link lists, tool runs and advisories that match nothing the person runs do not qualify.

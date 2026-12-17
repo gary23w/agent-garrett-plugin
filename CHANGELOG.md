@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Every goal skill has a "Stay inside the plan" section: it keeps status checks apart, reuses one research chat, and stops without retrying when a monthly allowance is used.
+
 ## 1.2.1
 
 - The skills name Agent Garrett's pages instead of linking to them. The README keeps every link.
