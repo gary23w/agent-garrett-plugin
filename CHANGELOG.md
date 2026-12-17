@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4
+
+- The `claude` branch carries its own README, written for Claude's plugin directory.
+- Links in the skills are written as named links.
+
 ## 1.1.3
 
 - The Claude files are also published on the `claude` branch, which holds only what Claude's plugin directory reads.
