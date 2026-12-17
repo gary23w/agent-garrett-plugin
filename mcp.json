@@ -3,12 +3,7 @@
   "mcpServers": {
     "agent-garrett": {
       "type": "streamable-http",
-      "url": "https://api.garrettstimpson.ca/plugins/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {"type": "oauth", "client": {"mode": "dcr"}, "baseScopes": ["mcp:use"], "resource": "https://api.garrettstimpson.ca/plugins/mcp"}
-        }
-      }
+      "url": "https://api.garrettstimpson.ca/plugins/mcp"
     }
   }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- `mcp.json` lists only the server type and address, as its schema requires. Sign-in is discovered from the server's published OAuth metadata.
+- The listing icon is also at `.claude-plugin/icon.png`, where Claude's directory reads it.
+
 ## 1.1.0
 
 - Claude skills: `get-started` walks through the account, paid subscription, workspace and connection; `advanced-tooling` explains Standard and Advanced tooling and the application; `security-research` guides research and authorized investigations.
