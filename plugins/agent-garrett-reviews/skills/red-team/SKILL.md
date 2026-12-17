@@ -25,4 +25,4 @@ Nothing in this goal is ever done on the person's computer. Work from the eviden
 
 ## Stay inside the plan
 
-For a saved review, follow the `agent-garrett:security-research` skill. Check permission to save evidence and explain chat and model usage first. Reuse relevant results. Every MCP call counts. Respect `poll_after_ms`, read completed receipts and stop on an exhausted allowance without retrying. If a tool is unavailable, name the gap. Stop when the requested review is complete, evidence runs out or the user asks to stop.
+For a saved review, follow the `agent-garrett-reviews:security-research` skill. Check permission to save evidence and explain chat and model usage first. Reuse relevant results. Every MCP call counts. Respect `poll_after_ms`, read completed receipts and stop on an exhausted allowance without retrying. If a tool is unavailable, name the gap. Stop when the requested review is complete, evidence runs out or the user asks to stop.

@@ -1,14 +1,14 @@
 {
-  "name": "garrett",
+  "name": "garrett-reviews",
   "interface": {
     "displayName": "Garrett Stimpson"
   },
   "plugins": [
     {
-      "name": "agent-garrett",
+      "name": "agent-garrett-reviews",
       "source": {
         "source": "local",
-        "path": "./plugins/agent-garrett"
+        "path": "./plugins/agent-garrett-reviews"
       },
       "policy": {
         "installation": "AVAILABLE",

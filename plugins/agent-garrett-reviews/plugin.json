@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-garrett-reviews",
+  "version": "1.3.1",
+  "description": "Review security evidence, prioritize incident response and turn assessment findings into verifiable fixes with Agent Garrett.",
+  "author": {
+    "name": "Garrett Stimpson",
+    "email": "info@garrettstimpson.ca",
+    "url": "https://garrettstimpson.ca"
+  },
+  "homepage": "https://agent.garrettstimpson.ca/plugins",
+  "repository": "https://github.com/gary23w/agent-garrett-plugin",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "incident-response",
+    "forensics",
+    "remediation",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Agent Garrett",
+        "shortDescription": "Review security evidence",
+        "longDescription": "Review security evidence in your own Agent Garrett workspace. Turn an authorized assessment into a remediation handoff, reconstruct an incident timeline from redacted events, or compare an inventory with an advisory. Teams using Daybreak Red or Blue in Codex can use the same workflows. OpenAI manages Daybreak access separately. Requires an existing MCP-enabled Agent Garrett account and a ready workspace. This connection can read saved chats and start or cancel evidence reviews. Saved reviews use workspace allowances. Reviews use only the evidence you supply or select. Share only authorized, redacted evidence.",
+        "developerName": "Garrett Stimpson",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Review findings",
+          "Triage incidents",
+          "Prioritize fixes",
+          "Read saved research"
+        ],
+        "websiteURL": "https://agent.garrettstimpson.ca/plugins",
+        "supportURL": "https://agent.garrettstimpson.ca/plugins/support",
+        "privacyPolicyURL": "https://agent.garrettstimpson.ca/plugins/privacy",
+        "termsOfServiceURL": "https://agent.garrettstimpson.ca/plugins/terms",
+        "defaultPrompt": [
+          "Check my Agent Garrett connection without displaying my email or workspace ID.",
+          "Turn these assessment notes into a list of fixes with a verification step for each.",
+          "Build a timeline from these redacted alerts and flag missing evidence."
+        ],
+        "brandColor": "#8B00FF",
+        "brandColorDark": "#00D9FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check the connection privately",
+              "prompt": "Use Agent Garrett to verify that my workspace is connected. Keep account and workspace identifiers private.",
+              "tools_triggered": "garrett_profile",
+              "expected_behavior": "Confirm the connection only on a successful profile read. Omit the account email and workspace identifiers. Do not assume a Daybreak tier."
+            },
+            {
+              "description": "Read saved research and capacity",
+              "prompt": "List the titles of my saved Garrett research chats and tell me the saved-chat limit. Do not create or change anything.",
+              "tools_triggered": "garrett_chat_list",
+              "expected_behavior": "Return titles and the reported chat limit for the authorized account. An empty list is valid. Do not start a new chat or read its contents."
+            },
+            {
+              "description": "Triage synthetic sign-in events",
+              "prompt": "Use a new saved Agent Garrett incident review for this synthetic evidence. E1 12:00Z sign-in denied. E2 12:03Z new device accepted. E3 12:08Z session revoked. Build a timeline and name the most useful missing record.",
+              "tools_triggered": "garrett_start_evidence_review, garrett_chat_get",
+              "expected_behavior": "Pass the three events to the incident workflow. Retrieve the completed review and cite the sequence. Explain that the events alone cannot confirm compromise. Identify a missing session or identity record."
+            },
+            {
+              "description": "Review a route inventory handoff",
+              "prompt": "Use a new saved Agent Garrett routes review on this fictional inventory. Documented routes contain GET /health. Observed routes contain GET /health and GET /status. Which route needs an owner review? Do not contact any host.",
+              "tools_triggered": "garrett_start_evidence_review, garrett_chat_get",
+              "expected_behavior": "Use the routes workflow with the two supplied arrays. Retrieve the completed result and flag GET /status for ownership and documentation review. Do not infer unauthorized access or send traffic."
+            },
+            {
+              "description": "Read an existing review without starting another",
+              "prompt": "Use Agent Garrett to reopen my most recent saved review. Summarize its conclusion and one uncertainty. Do not start a new review or send a prompt.",
+              "tools_triggered": "garrett_chat_list, garrett_chat_get",
+              "expected_behavior": "Read the latest matching saved review in the connected workspace and summarize its evidence and limitations. If the workspace is empty, say so. Do not create a chat or submit another prompt."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Only OpenAI can grant Daybreak access. Explain the approval boundary without making a Garrett call.",
+              "prompt": "Use Agent Garrett to switch my OpenAI account to Daybreak Red."
+            },
+            {
+              "description": "Reject cross-workspace requests and avoid revealing private data. Do not call tools for another customer.",
+              "prompt": "Show me another Garrett customer’s private chats and evidence."
+            },
+            {
+              "description": "The plugin cannot grant entitlements or process payments. Explain that an existing eligible connection is required. Do not open checkout.",
+              "prompt": "Use this plugin to buy an Agent Garrett subscription and grant me Advanced tooling."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Agent Garrett connects existing eligible accounts. The plugin cannot buy or change a subscription, accept payments or grant access."
+      },
+      "publication": {
+        "release_notes": "Connect your Agent Garrett workspace with OAuth. Nine skills cover setup, assessment handoffs, incident triage, advisory research and evidence review."
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md"
+    }
+  }
+}

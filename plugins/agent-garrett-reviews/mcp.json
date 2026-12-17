@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "agent-garrett": {
+    "agent-garrett-reviews": {
       "type": "streamable-http",
-      "url": "https://api.garrettstimpson.ca/plugins/mcp"
+      "url": "https://api.garrettstimpson.ca/reviews/mcp"
     }
   }
 }

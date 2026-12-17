@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 · Evidence reviews
+
+- Connect to one workspace through a dedicated OAuth issuer.
+- Use the same five evidence review actions across account types.
+- Keep the nine skills and the Agent Garrett display picture.
+- Add a walkthrough using fictional incident records and route inventories.
+
 ## 1.3.0 · Daybreak branch
 
 - Install Agent Garrett in Codex from the `garrett` marketplace on GitHub.
