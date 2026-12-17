@@ -1,8 +1,8 @@
 # Agent Garrett
 
-The official Agent Garrett plugin for ChatGPT and Claude. Connect the full customer MCP toolset to your own Garrett workspace: threat intelligence, indicators, forensic analysis, authorized investigations, saved research, and runtime tools.
+The official Agent Garrett plugin for Claude. Connect the full customer MCP toolset to your own Garrett workspace: threat intelligence, indicators, forensic analysis, authorized investigations, saved research, and runtime tools.
 
-**An Agent Garrett account, an active paid Agent, Security, or Max plan, and a ready workspace are required.** A Chat-only plan, trial, or developer access does not grant access to this public plugin. Installing the package does not activate or purchase a subscription.
+**An Agent Garrett account, an active paid Agent, Security, or Max plan, and a ready workspace are required.** A Chat-only plan, trial, or developer access does not grant access to this public plugin. Adding the plugin does not activate or purchase a subscription.
 
 ## What you need
 
@@ -11,17 +11,17 @@ Agent Garrett is a hosted, paid service, and this plugin is the connection to it
 1. **An Agent Garrett account.** Sign in or create one at [agent.garrettstimpson.ca/login](https://agent.garrettstimpson.ca/login).
 2. **A paid subscription.** Choose Agent, Security, or Max under [Choose a plan](https://agent.garrettstimpson.ca/dashboard#choose-plan). The price and renewal terms are shown there and at checkout.
 3. **A ready workspace.** Create one under [Connections](https://agent.garrettstimpson.ca/connections) if none is listed.
-4. **Your approval of the connection.** You sign in from your AI app and allow access to one workspace.
+4. **Your approval of the connection.** You sign in from Claude and allow access to one workspace.
 
-Direct tool calls need one more thing: **Advanced tooling approval**. Every account is Standard until Agent Garrett's operator approves an application and a signed agreement, and a higher plan does not grant it. A Standard account reaches Garrett research chat, its saved research chats, and its own work receipts through this plugin. Apply under [Plan & settings](https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel), and read [who Advanced tooling is for](https://garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/).
+Direct tool calls need one more thing: **Advanced tooling approval**. Every account is Standard until Agent Garrett's operator approves an application and a signed agreement, and a higher plan does not grant it. A Standard account reaches Garrett research chat, its saved research chats, and its own work receipts through this plugin. Apply [in your dashboard](https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel), and read [who Advanced tooling is for](https://garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/).
 
-In Claude, ask "help me get started with Agent Garrett" or run `/agent-garrett:get-started`. Claude checks which of these steps you have done and walks you through the rest.
+In Claude, ask "help me get started with Agent Garrett". Claude checks which of these steps you have done and walks you through the rest.
 
 ## Connect
 
-When the directory listing is available, install Agent Garrett in ChatGPT or Claude and choose **Connect**. Sign in at Agent Garrett, choose your workspace, and approve the connection.
+When the directory listing is available, add Agent Garrett in Claude and choose **Connect**. Sign in at Agent Garrett, choose your workspace, and approve the connection.
 
-In Claude Code, run `/mcp`, choose `agent-garrett`, and start authentication. Your browser opens the same Agent Garrett sign-in and approval page.
+In Claude Code, open the MCP server list, choose `agent-garrett`, and start authentication. Your browser opens the same Agent Garrett sign-in and approval page.
 
 For a custom remote MCP connector, use:
 
@@ -29,17 +29,17 @@ For a custom remote MCP connector, use:
 https://api.garrettstimpson.ca/plugins/mcp
 ```
 
-Choose Streamable HTTP and OAuth. Dynamic Client Registration and authorization code with PKCE are supported. You supply your own account authorization during connection; no shared credential or developer account is bundled in this repository.
+Choose Streamable HTTP and OAuth. Dynamic Client Registration and authorization code with PKCE are supported. You supply your own account authorization during connection; no shared sign-in or developer account is bundled in this plugin.
 
-The portable `plugin.json` and `mcp.json` configure ChatGPT and Codex. The `.claude-plugin/plugin.json` and `.mcp.json` configure Claude, and the `skills` folder holds the Claude skills. The `claude` branch of this repository holds only the Claude files, and Claude's plugin directory reads that branch. There is no local executable, install script, lifecycle hook, or prerequisite plugin.
+Nothing in this plugin runs on your computer, and it needs no other plugin.
 
-## Claude skills
+## Skills
 
-- `/agent-garrett:get-started` checks your account, subscription, workspace and connection, and walks you through any step that is missing.
-- `/agent-garrett:advanced-tooling` explains Standard and Advanced tooling and how to apply.
-- `/agent-garrett:security-research` guides vulnerability lookups, indicator triage, forensic analysis and authorized investigations.
+- **get-started** checks your account, subscription, workspace and connection, and walks you through any step that is missing.
+- **advanced-tooling** explains Standard and Advanced tooling and how to apply.
+- **security-research** guides vulnerability lookups, indicator triage, forensic analysis and authorized investigations.
 
-Claude also loads these on its own when a request matches.
+Claude loads these on its own when a request matches.
 
 ## Examples
 
@@ -53,24 +53,24 @@ Calling a tool directly, as the first four examples do, needs Advanced tooling. 
 
 ## Access and approvals
 
-Your connection is bound to the workspace you approve. The server checks the paid entitlement on every request, including tool discovery and token refresh. A different workspace needs a separate authorization.
+Your connection is bound to the workspace you approve. The server checks the paid entitlement on every request. A different workspace needs a separate authorization.
 
-The full catalog includes tools that contact external targets, write workspace data, and run remote tasks. Use only authorized targets and review tool calls in your AI client. Some tools require your workspace's configured broker, provider, or integration; listing a tool does not claim its optional service is already configured. Existing client and server approval requirements still apply.
+The full catalog includes tools that contact external targets, write workspace data, and start remote tasks. Use only authorized targets and review tool calls in Claude. Some tools require your workspace's configured broker, provider, or integration; listing a tool does not claim its optional service is already configured. Existing client and server approval requirements still apply.
 
 Queued work is pending; read its completed receipt before relying on a result. Cancellation does not undo effects that already happened.
 
-To revoke a connection, open [Connections](https://agent.garrettstimpson.ca/connections) and disconnect that approval. Removing the package from your AI client alone may not revoke an existing grant. Access tokens last one hour; refresh authorization expires after thirty days. Expired or revoked access requires reconnection.
+To revoke a connection, open [Connections](https://agent.garrettstimpson.ca/connections) and disconnect that approval. Removing the plugin from Claude alone may not revoke an existing grant. An approval renews itself for thirty days. After that, or after you disconnect it, you sign in again.
 
 ## Privacy policy
 
 The [plugin privacy policy](https://agent.garrettstimpson.ca/plugins/privacy) covers account identity and billing entitlements, OAuth records, submitted tool arguments, tool results, operational receipts, workspace storage, third-party processing, retention, and data-access requests. The plugin does not request complete conversation history. Content explicitly submitted to a tool or a saved Garrett research chat is processed by that feature.
 
-Tool inputs can be sent to the target or upstream service needed by the tool. Do not submit credentials or unrelated personal data. This package contains public connection metadata and branding, with no account data, owner tokens, private reports, or developer-only service URLs.
+Tool inputs can be sent to the target or upstream service needed by the tool. Do not submit sign-in details or unrelated personal data. This package contains public connection metadata and branding, with no account data, private reports, or developer-only service URLs.
 
 ## Support
 
-Read the [setup and troubleshooting guide](https://agent.garrettstimpson.ca/plugins) or [support information](https://agent.garrettstimpson.ca/plugins/support). Report public bugs in this repository's issue tracker using a redacted error and tool name. Do not post private evidence, account identifiers, personal data, or tokens in public issues.
+Read the [setup and troubleshooting guide](https://agent.garrettstimpson.ca/plugins) or [support information](https://agent.garrettstimpson.ca/plugins/support). Report public bugs in this repository's issue tracker using a redacted error and tool name. Do not post private evidence, account identifiers, sign-in details, or personal data in public issues.
 
-The hosted service is governed by the [plugin terms](https://agent.garrettstimpson.ca/plugins/terms). The package code is MIT licensed. Agent Garrett branding remains the property of its owner. This is an Agent Garrett integration; OpenAI and Anthropic do not endorse or operate the service.
+The hosted service is governed by the [plugin terms](https://agent.garrettstimpson.ca/plugins/terms). The package code is MIT licensed. Agent Garrett branding remains the property of its owner. This is an Agent Garrett integration; Anthropic does not endorse or operate the service.
 
-Directory submissions and approval are separate from the availability of this source package. Do not interpret a downloadable ZIP or repository release as proof of directory approval.
+Directory submission and approval are separate from the availability of this source package. A repository release is not proof of directory approval.

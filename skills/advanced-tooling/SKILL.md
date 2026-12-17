@@ -36,14 +36,14 @@ A Standard account that calls an Advanced tool gets this refusal, and nothing ru
 
 The application is made by the person, in their own dashboard. Give them these steps:
 
-1. Open <https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel> (Plan & settings, "Apply for Advanced tooling"). The account email must be verified.
+1. Open [agent.garrettstimpson.ca/dashboard#advanced-tooling-panel](https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel) (Plan & settings, "Apply for Advanced tooling"). The account email must be verified.
 2. Fill in the form: full name; organization or client, if any; what Advanced tooling is needed for; and who authorized the targets to be investigated. Tick the acknowledgement and choose **Save application**.
 3. Email <info@garrettstimpson.ca> for the current agreement, sign it, and upload the signed PDF (up to 5 MB) on the same panel. Choose **Submit signed PDF for review**.
 4. Wait for operator review. The panel shows the status: saved and waiting for the signed agreement, waiting for review, approved, or declined.
 
 Uploading the PDF does not grant access. Once approved, the existing connection gains Advanced tooling without reconnecting. If approval is later revoked, the connection returns to Standard.
 
-Who Advanced tooling is for and how approval works: <https://garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/>.
+Who Advanced tooling is for and how approval works: [garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/](https://garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/).
 
 ## Rules
 

@@ -1,7 +1,7 @@
 {
   "name": "agent-garrett",
   "displayName": "Agent Garrett",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Security operations tooling from Agent Garrett: threat research, indicators, forensics, authorized investigations, and workspace tools. Requires an Agent Garrett account with a paid Agent, Security, or Max subscription. Direct tool calls also require Advanced tooling approval.",
   "author": {"name": "Garrett Stimpson", "email": "info@garrettstimpson.ca", "url": "https://garrettstimpson.ca"},
   "homepage": "https://agent.garrettstimpson.ca/plugins",
