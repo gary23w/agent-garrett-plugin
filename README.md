@@ -39,6 +39,19 @@ Nothing in this plugin runs on your computer, and it needs no other plugin.
 - **advanced-tooling** explains Standard and Advanced tooling and how to apply.
 - **security-research** guides vulnerability lookups, indicator triage, forensic analysis and authorized investigations.
 
+Goal skills are standing goals. Claude keeps working one until you tell it to stop or no authorized path is left:
+
+- **malware-hunter** dissects malware and phishing kits, reconstructs delivery and exfiltration chains, and connects campaign infrastructure.
+- **phishing-hunter** finds and investigates active phishing campaigns, and prepares reports for you to send.
+- **malvertising-hunter** captures marked search ads without clicking them, and follows the chain from ad to landing page to payload.
+- **dark-web-watch** monitors onion sources, ransomware claims and breach claims, and verifies a claim before repeating it.
+- **red-team** works an authorized engagement from the attacker's side, inside the scope and rules you state.
+- **blue-team** works alerts, incidents and exploited vulnerabilities for the systems you defend.
+
+Every goal skill directs Claude to do all of its work inside your Agent Garrett workspace, through this connection. Commands run only inside the workspace's container, and samples and evidence stay in its private vault. Claude is told to run, open and save nothing on your computer for these goals.
+
+Most goal steps need Advanced tooling. Much of **blue-team** also runs on a Standard account.
+
 Claude loads these on its own when a request matches.
 
 ## Examples
