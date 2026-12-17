@@ -1,9 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+- Changelog wording only.
+
 ## 1.1.1
 
-- `mcp.json` lists only the server type and address, as its schema requires. Sign-in is discovered from the server's published OAuth metadata.
-- The listing icon is also at `.claude-plugin/icon.png`, where Claude's directory reads it.
+- The portable MCP configuration lists only the server type and address, as its schema requires. Sign-in is discovered from the server's published OAuth metadata.
+- The listing icon is also stored beside the Claude manifest, where Claude's directory reads it.
 
 ## 1.1.0
 
