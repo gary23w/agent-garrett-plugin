@@ -76,6 +76,16 @@ Do not repeat sensational claims as facts. Do not claim attribution, victim impa
 - When a source disappears or a lead fails, try a materially different authorized evidence path. After repeated failures with no new evidence, record the limitation and move to another promising region or development.
 - Avoid rechecking the same pages and collecting large undifferentiated link lists.
 
+## Stay inside the plan
+
+The person's plan sets monthly allowances, and this goal has to fit inside them.
+
+- Every call through this connection counts toward the plan's monthly MCP requests, status checks included. After a research turn is accepted, work on something else, then check it. Wait at least `poll_after_ms` between checks, and never check in a tight loop.
+- Research chats use the plan's AI allowance and its saved-chat allowance. `garrett_chat_list` returns `chat_limit`. Reuse one research chat for this goal instead of creating one for each question. A workspace runs one research turn at a time and a chat holds one pending prompt, so send questions one after another.
+- Tools that run inside the container use the plan's hosted compute minutes. Use them when a step needs them, and stop work that is no longer needed.
+- When a call is refused because a monthly allowance is used, such as "Your monthly MCP request allowance is used", stop that kind of work. Do not retry it, and do not look for another route around it. Record the blocker, say when the allowance renews if the refusal gives a time, and carry on only with work that needs no used-up allowance.
+- If the goal as asked cannot fit in what is left, say so before starting. Do not begin work that cannot finish.
+
 ## Capture the reward
 
 A reward is a corroborated intelligence breakthrough, such as:

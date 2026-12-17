@@ -69,6 +69,16 @@ Start with a freshly observed, clearly marked ad.
 - Avoid repeated status checks and broad link collection that answer no case question.
 - You may hand a focused question to a Garrett research chat. Give it one deliverable and bring its evidence back into the case.
 
+## Stay inside the plan
+
+The person's plan sets monthly allowances, and this goal has to fit inside them.
+
+- Every call through this connection counts toward the plan's monthly MCP requests, status checks included. After a research turn is accepted, work on something else, then check it. Wait at least `poll_after_ms` between checks, and never check in a tight loop.
+- Research chats use the plan's AI allowance and its saved-chat allowance. `garrett_chat_list` returns `chat_limit`. Reuse one research chat for this goal instead of creating one for each question. A workspace runs one research turn at a time and a chat holds one pending prompt, so send questions one after another.
+- Tools that run inside the container use the plan's hosted compute minutes. This goal runs mostly inside the container, so hosted compute is what it uses fastest. Before starting, ask the person how much of it they want this run to use. Stop tasks and close terminal sessions as soon as they are not needed.
+- When a call is refused because a monthly allowance is used, such as "Your monthly MCP request allowance is used", stop that kind of work. Do not retry it, and do not look for another route around it. Record the blocker, say when the allowance renews if the refusal gives a time, and carry on only with work that needs no used-up allowance.
+- If the goal as asked cannot fit in what is left, say so before starting. Do not begin work that cannot finish.
+
 ## Capture the reward
 
 A reward is a corroborated breakthrough: a verified delivery edge, an explained payload or data-transfer mechanism, a defensible connection among campaign assets, or credible operator-account intelligence. A search list, an ad impression, a reputation label or a report receipt alone does not qualify.
