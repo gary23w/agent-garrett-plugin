@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-garrett",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "description": "The full Agent Garrett MCP toolset for authenticated subscribers: threat research, indicators, forensics, authorized investigations, and workspace tools.",
   "author": {"name": "Garrett Stimpson", "email": "info@garrettstimpson.ca", "url": "https://garrettstimpson.ca"},
   "homepage": "https://agent.garrettstimpson.ca/plugins",

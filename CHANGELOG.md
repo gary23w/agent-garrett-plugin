@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Goal skills: `malware-hunter`, `phishing-hunter`, `malvertising-hunter`, `dark-web-watch`, `red-team` and `blue-team`. Each one is a standing goal that Claude keeps working until it is told to stop.
+- Every goal skill directs Claude to do all of its work inside the person's Agent Garrett workspace, and to run, open and save nothing on their computer.
+
 ## 1.1.5
 
 - The README on the `claude` branch says in plain words what the tools can do.
