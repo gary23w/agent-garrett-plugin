@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5
+
+- The README on the `claude` branch says in plain words what the tools can do.
+
 ## 1.1.4
 
 - The `claude` branch carries its own README, written for Claude's plugin directory.
