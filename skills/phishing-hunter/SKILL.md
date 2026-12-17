@@ -39,7 +39,7 @@ This rule is strict and has no exceptions.
 ## Investigate each confirmed campaign
 
 - Document the impersonated organization, the intended victims, the lure, the flow, the redirects, the collection endpoints and any malware delivery.
-- `phish_check` gives a first verdict on a link. `gary_adbrowserprobe` opens one public page in a remote browser and records redirects, requests, a screenshot and the page source; it fills no form, downloads nothing and bypasses no gate. `unshorten` and `http_headers` trace redirects. `urlscan_report` and `urlquery_report` read existing public scan reports without contacting the site. `email_forensics` inspects a lure message.
+- `phish_check` gives a first verdict on a link. `gary_adbrowserprobe` opens one public page in a remote browser and records redirects, requests, a screenshot and the page source; it fills no form, fetches no file and bypasses no gate. `unshorten` and `http_headers` trace redirects. `urlscan_report` and `urlquery_report` read existing public scan reports without contacting the site. `email_forensics` inspects a lure message.
 - Preserve timestamped links, page content, headers, redirect chains, DNS records, certificate details and file hashes. `evidence_manifest` issues a content receipt.
 - Pivot on meaningful indicators with `rdap_domain`, `dns_records`, `asn_info`, `cert_ct`, `favicon_hash`, `wayback` and `archive_urls`. Map the relationships among domains, infrastructure and kits.
 - Separate attacker-controlled infrastructure from compromised websites, shared hosting, legitimate services and unrelated tenants.

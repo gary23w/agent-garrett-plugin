@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- The skills name Agent Garrett's pages instead of linking to them. The README keeps every link.
+- The README on the `claude` branch gives the connector address as a link.
+
 ## 1.2.0
 
 - Goal skills: `malware-hunter`, `phishing-hunter`, `malvertising-hunter`, `dark-web-watch`, `red-team` and `blue-team`. Each one is a standing goal that Claude keeps working until it is told to stop.
