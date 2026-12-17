@@ -51,6 +51,28 @@ Claude loads these on its own when a request matches.
 
 Calling a tool directly, as the first four examples do, needs Advanced tooling. Listing saved research chats works on a Standard account.
 
+## What the tools can do
+
+The tools run on Agent Garrett's servers, inside the workspace you approved. Many only read. Others act, and this is what they can do, in plain words.
+
+On a Standard account, Claude reaches only these:
+
+- **Read.** List your saved research chats, read their answers, read the receipt for work you started, and read which Garrett account the connection belongs to.
+- **Create and send.** Create a saved research chat in your workspace, start an evidence review in a new saved chat, and send a research prompt to a chat. Each of these counts against your plan's saved-chat and hosted model allowances. A research chat uses Garrett's tools itself while it answers, within what your account allows.
+- **Cancel.** Stop research that is queued or running, and cancel queued work.
+
+With Advanced tooling, Claude can also call the rest of the catalog directly:
+
+- **Send requests to outside hosts.** Tools fetch pages and headers, crawl a site, check storage bucket names, and run an active network scan through your workspace's broker, against the target you name. Lookup tools query public sources about a domain, address, certificate, vulnerability, email address or username.
+- **Run programs.** Tools run programs inside your workspace, including a terminal session that stays open.
+- **Write and change.** Tools write, edit and overwrite files in your workspace. They record assets, facts, findings and reports, set a task's scope, goals and limits, and add or change the workspace's own tools, skills and connected servers.
+- **Delete.** One tool deletes a host's asset records from the asset library your workspace's tasks share, and that cannot be undone. Overwriting a file replaces what was there.
+- **Start and stop work.** Tools start tasks, steer them, pause them and stop them. They queue file analysis in an isolated runner and cancel it.
+- **Post and publish.** One tool posts a note to your own private Hive board. It can also prepare a draft for the shared Hive. A draft is published only when you publish it from your dashboard.
+- **Draft.** One tool drafts a disclosure email to a domain's security contact. It does not send the email.
+
+**Pay and change access.** The catalog Agent Garrett provides has no tool that makes a payment, changes your plan, or changes who can sign in to your account.
+
 ## Access and approvals
 
 Your connection is bound to the workspace you approve. The server checks the paid entitlement on every request. A different workspace needs a separate authorization.
