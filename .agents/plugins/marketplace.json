@@ -1,0 +1,20 @@
+{
+  "name": "garrett",
+  "interface": {
+    "displayName": "Garrett Stimpson"
+  },
+  "plugins": [
+    {
+      "name": "agent-garrett",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agent-garrett"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

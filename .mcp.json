@@ -1,5 +1,0 @@
-{
-  "mcpServers": {
-    "agent-garrett": {"type": "http", "url": "https://api.garrettstimpson.ca/plugins/mcp"}
-  }
-}

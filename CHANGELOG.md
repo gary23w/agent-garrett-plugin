@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 · Daybreak branch
+
+- Install Agent Garrett in Codex from the `garrett` marketplace on GitHub.
+- Sign in to one Garrett workspace and check the connection without displaying account identifiers.
+- Review authorized assessment findings, triage incident evidence and prepare a handoff between Red and Blue teams.
+- Use nine Codex skills with the existing paid MCP endpoint. OpenAI manages Daybreak access separately.
+
+Earlier entries describe the shared package before this branch split from version 1.2.2.
+
 ## 1.2.2
 
 - Every goal skill has a "Stay inside the plan" section: it keeps status checks apart, reuses one research chat, and stops without retrying when a monthly allowance is used.

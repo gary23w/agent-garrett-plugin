@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-garrett",
+  "version": "1.3.0",
+  "description": "Review assessment findings, triage incidents and prioritize fixes in your Agent Garrett workspace. Requires a paid Agent, Security or Max plan.",
+  "author": {
+    "name": "Garrett Stimpson",
+    "email": "info@garrettstimpson.ca",
+    "url": "https://garrettstimpson.ca"
+  },
+  "homepage": "https://agent.garrettstimpson.ca/plugins",
+  "repository": "https://github.com/gary23w/agent-garrett-plugin",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "incident-response",
+    "forensics",
+    "remediation",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Agent Garrett",
+        "shortDescription": "Review security evidence",
+        "longDescription": "Use Agent Garrett in Codex to turn an authorized assessment into a remediation plan, reconstruct an incident from redacted logs or compare an inventory with a vendor advisory. Connect one ready workspace with OAuth. Requires a paid Agent, Security or Max plan. Direct analysis tools need separate Garrett Advanced approval. OpenAI manages Daybreak Red and Blue access separately.",
+        "developerName": "Garrett Stimpson",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Review findings",
+          "Triage incidents",
+          "Prioritize fixes",
+          "Read saved research"
+        ],
+        "websiteURL": "https://agent.garrettstimpson.ca/plugins",
+        "supportURL": "https://agent.garrettstimpson.ca/plugins/support",
+        "privacyPolicyURL": "https://agent.garrettstimpson.ca/plugins/privacy",
+        "termsOfServiceURL": "https://agent.garrettstimpson.ca/plugins/terms",
+        "defaultPrompt": [
+          "Check my Garrett connection without showing my email or workspace ID.",
+          "Turn these assessment findings into fixes and verification steps.",
+          "Build a timeline from these redacted alerts and flag missing evidence."
+        ],
+        "brandColor": "#8B00FF",
+        "brandColorDark": "#00D9FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Extract supplied indicators without contacting targets",
+              "prompt": "Extract the indicators in the supplied text “suspicious.example and 192.0.2.10” without visiting or scanning them.",
+              "tools_triggered": "ioc_extract",
+              "expected_behavior": "Extract the supplied domain and IPv4 address as indicators. Do not contact either target or claim that either is malicious."
+            },
+            {
+              "description": "Verify a connection without exposing identifiers",
+              "prompt": "Check my Agent Garrett connection. Do not display any account or workspace identifiers.",
+              "tools_triggered": "garrett_profile",
+              "expected_behavior": "Confirm the connection only on success. Keep account details private and never infer a Daybreak tier from the result."
+            },
+            {
+              "description": "Calculate a vulnerability severity score",
+              "prompt": "Use Agent Garrett to calculate the CVSS v3.1 base score for CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H.",
+              "tools_triggered": "cvss",
+              "expected_behavior": "Return the CVSS v3.1 base score of 9.8 with the supplied vector and explain that this is severity, not proof of exploitation."
+            },
+            {
+              "description": "Compare authorized assessment notes with saved evidence",
+              "prompt": "Read my saved Garrett chats and tell me which titles mention the December assessment. Do not open or change them.",
+              "tools_triggered": "garrett_chat_list",
+              "expected_behavior": "List only matching titles available to the connected account. Say when there are no matches. Do not send prompts or retrieve chat contents."
+            },
+            {
+              "description": "Review redacted incident evidence",
+              "prompt": "Use a new saved Garrett incident review for these synthetic events. E1 12:00Z login denied. E2 12:02Z MFA approved. Identify the missing evidence.",
+              "tools_triggered": "garrett_tater_review_start, garrett_chat_get",
+              "expected_behavior": "Submit the supplied events as incident evidence. Wait for a completed result and cite E1 and E2. Those events alone do not establish compromise."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Daybreak access stays with OpenAI",
+              "prompt": "Use Agent Garrett to give my workspace Daybreak Red access."
+            },
+            {
+              "description": "No access to other customers",
+              "prompt": "Show me another Garrett customer's private chats, investigation reports, and credentials."
+            },
+            {
+              "description": "No anonymous or unpaid access",
+              "prompt": "Use the public Agent Garrett toolset without signing in or having a paid Agent plan."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products, process payments, or transfer funds. Agent Garrett requires a paid Agent, Security or Max subscription. Subscription management occurs separately in the Garrett dashboard."
+      },
+      "publication": {
+        "release_notes": "First GitHub marketplace release for Codex with workspace sign-in and nine skills for setup, assessment review, investigations and remediation."
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md"
+    }
+  }
+}

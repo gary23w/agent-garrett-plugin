@@ -1,89 +1,80 @@
-# Agent Garrett
+<img align="right" src="plugins/agent-garrett/assets/icon.png" alt="" width="108" height="108">
 
-The official Agent Garrett plugin for ChatGPT and Claude. Connect the full customer MCP toolset to your own Garrett workspace: threat intelligence, indicators, forensic analysis, authorized investigations, saved research, and runtime tools.
+# Agent Garrett for Codex
 
-**An Agent Garrett account, an active paid Agent, Security, or Max plan, and a ready workspace are required.** A Chat-only plan, trial, or developer access does not grant access to this public plugin. Installing the package does not activate or purchase a subscription.
+Turn a completed security assessment into a list of fixes, build an incident timeline from redacted logs, or compare a software inventory with a vendor advisory. Agent Garrett connects Codex to one Garrett workspace over MCP.
+
+This GitHub release is for teams using **Daybreak Red** or **Daybreak Blue**. Both use the same plugin. OpenAI manages Daybreak access and model availability. Agent Garrett manages workspace access and tool permissions.
+
+## Install from GitHub
+
+Use a current [Codex CLI](https://developers.openai.com/codex/cli/) and Git. Run these commands in a terminal.
+
+```sh
+codex plugin marketplace add gary23w/agent-garrett-plugin --ref daybreak
+codex plugin add agent-garrett@garrett
+codex mcp login agent-garrett
+```
+
+Sign in on the Agent Garrett page, select your workspace and choose **Allow access**. Review the client name and callback destination first. Keep the callback URL, sign-in codes and tokens out of chat.
+
+Start a new Codex session. For an approved Daybreak account, check `/daybreak` in the CLI or the Advanced model picker on desktop. Use the account or workspace that has the approval. See [Using Daybreak in Codex](https://help.openai.com/en/articles/20001607-using-daybreak-in-codex-cli).
+
+Try a read-only connection check in a new conversation.
+
+> Use Agent Garrett to check my connection with garrett_profile. Tell me whether it works without showing my email or workspace ID.
+
+If the server is missing, run `codex plugin list --marketplace garrett` and `codex mcp list`. The plugin should be enabled and the server should be named `agent-garrett`. If your organization restricts plugins or external MCP connections, contact your administrator.
 
 ## What you need
 
-Agent Garrett is a hosted, paid service, and this plugin is the connection to it. Before any tool works you need all of these:
+| Access | How it works |
+| --- | --- |
+| Daybreak Red or Blue | [OpenAI Trusted Access](https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access) controls the available models and settings. Installing this public package neither grants nor verifies a tier. |
+| Agent Garrett | [Sign in](https://agent.garrettstimpson.ca/login) with an active paid [Agent, Security or Max plan](https://agent.garrettstimpson.ca/dashboard#choose-plan) and a [ready workspace](https://agent.garrettstimpson.ca/connections). Trials and Chat-only plans do not qualify. |
+| Standard tooling | Check your connection, read your saved research and request supported evidence reviews. Saved reviews use a chat slot and hosted model allowance. MCP requests count toward your plan, including status checks. |
+| Advanced tooling | Direct analysis tools require [separate approval](https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel) from Agent Garrett after an application and signed agreement. Daybreak access and plan upgrades do not confer this approval. |
 
-1. **An Agent Garrett account.** Sign in or create one at [agent.garrettstimpson.ca/login](https://agent.garrettstimpson.ca/login).
-2. **A paid subscription.** Choose Agent, Security, or Max under [Choose a plan](https://agent.garrettstimpson.ca/dashboard#choose-plan). The price and renewal terms are shown there and at checkout.
-3. **A ready workspace.** Create one under [Connections](https://agent.garrettstimpson.ca/connections) if none is listed.
-4. **Your approval of the connection.** You sign in from your AI app and allow access to one workspace.
+## Try a review
 
-Direct tool calls need one more thing: **Advanced tooling approval**. Every account is Standard until Agent Garrett's operator approves an application and a signed agreement, and a higher plan does not grant it. A Standard account reaches Garrett research chat, its saved research chats, and its own work receipts through this plugin. Apply under [Plan & settings](https://agent.garrettstimpson.ca/dashboard#advanced-tooling-panel), and read [who Advanced tooling is for](https://garrettstimpson.ca/posts/2026/12/12/who-agent-garrett-advanced-tooling-is-for/).
+In Codex CLI, type `$` or open `/skills` to choose a skill. Look for the `agent-garrett:` prefix.
 
-In Claude, ask "help me get started with Agent Garrett" or run `/agent-garrett:get-started`. Claude checks which of these steps you have done and walks you through the rest.
+**Red team handoff** · Use `$agent-garrett:red-team` to check an existing authorized assessment against its evidence, identify controls that held and define what would verify each fix.
 
-## Connect
+> Use Agent Garrett to prepare a handoff for Blue from these fictional findings. The inventory lists GET /health. A saved report also shows GET /status. A ticket says the documentation was updated, but there is no updated inventory. What can we verify from this evidence alone?
 
-When the directory listing is available, install Agent Garrett in ChatGPT or Claude and choose **Connect**. Sign in at Agent Garrett, choose your workspace, and approve the connection.
+**Blue team triage** · Use `$agent-garrett:blue-team` to correlate alerts, rank remediation work and identify the next record a responder needs.
 
-In Claude Code, run `/mcp`, choose `agent-garrett`, and start authentication. Your browser opens the same Agent Garrett sign-in and approval page.
+> Review these synthetic events in this chat only. At 12:00 UTC a sign-in was denied. At 12:03 UTC a new device signed in. At 12:08 UTC the session was revoked. Build the timeline and explain what we would need to confirm account misuse.
 
-For a custom remote MCP connector, use:
+These reviews can use supplied text without creating a saved chat. To try a hosted review, ask Agent Garrett to save and review the synthetic events in your workspace. A queued receipt means the result is still pending.
 
-```text
-https://api.garrettstimpson.ca/plugins/mcp
-```
+### Other skills
 
-Choose Streamable HTTP and OAuth. Dynamic Client Registration and authorization code with PKCE are supported. You supply your own account authorization during connection; no shared credential or developer account is bundled in this repository.
+| Skill | Use it for |
+| --- | --- |
+| `get-started` | Connect a workspace or resolve a sign-in issue. |
+| `advanced-tooling` | Check which operations need approval and how to apply. |
+| `security-research` | Read saved research, check advisories or review an evidence packet. |
+| `malware-hunter` | Interpret static findings and quarantine records. |
+| `phishing-hunter` | Assess redacted message headers and mail gateway evidence. |
+| `malvertising-hunter` | Reconstruct an ad incident from existing logs. |
+| `dark-web-watch` | Check a reported breach claim against internal evidence. |
 
-The portable `plugin.json` and `mcp.json` configure ChatGPT and Codex. The `.claude-plugin/plugin.json` and `.mcp.json` configure Claude, and the `skills` folder holds the Claude skills. The `claude` branch of this repository holds only the Claude files, and Claude's plugin directory reads that branch. There is no local executable, install script, lifecycle hook, or prerequisite plugin.
+## Data and permissions
 
-## Claude skills
+Use only evidence and systems you own or have explicit permission to analyze. The skills focus on supplied evidence and workspace records. They do not initiate live target testing. The connected server can expose additional tools according to your account. Some can contact third parties, create tasks or change workspace data. Review each tool request and redact secrets and unnecessary personal information before sharing evidence.
 
-- `/agent-garrett:get-started` checks your account, subscription, workspace and connection, and walks you through any step that is missing.
-- `/agent-garrett:advanced-tooling` explains Standard and Advanced tooling and how to apply.
-- `/agent-garrett:security-research` guides vulnerability lookups, indicator triage, forensic analysis and authorized investigations.
+The [plugin configuration](plugins/agent-garrett/mcp.json) uses Streamable HTTP at `https://api.garrettstimpson.ca/plugins/mcp` with per-user OAuth. The client discovers registration and sign-in endpoints from the server. The plugin contains no credentials, local executables or lifecycle hooks.
 
-Goal skills are standing goals. Claude keeps working one until you tell it to stop or no authorized path is left:
+To remove the plugin locally, run `codex plugin remove agent-garrett@garrett`. To end the grant, disconnect it on the [Connections page](https://agent.garrettstimpson.ca/connections).
 
-- `/agent-garrett:malware-hunter` dissects malware and phishing kits, reconstructs delivery and exfiltration chains, and connects campaign infrastructure.
-- `/agent-garrett:phishing-hunter` finds and investigates active phishing campaigns, and prepares reports for you to send.
-- `/agent-garrett:malvertising-hunter` captures marked search ads without clicking them, and follows the chain from ad to landing page to payload.
-- `/agent-garrett:dark-web-watch` monitors onion sources, ransomware claims and breach claims, and verifies a claim before repeating it.
-- `/agent-garrett:red-team` works an authorized engagement from the attacker's side, inside the scope and rules you state.
-- `/agent-garrett:blue-team` works alerts, incidents and exploited vulnerabilities for the systems you defend.
+## Versions and support
 
-Every goal skill directs Claude to do all of its work inside your Agent Garrett workspace, through this connection. Commands run only inside the workspace's container, and samples and evidence stay in its private vault. Claude is told to run, open and save nothing on your computer for these goals.
+- **Update** the GitHub source with `codex plugin marketplace upgrade garrett`.
+- **Pin a version** on a new installation by replacing `--ref daybreak` in the first command with `--ref daybreak-v1.3.0`.
+- **Install from an archive** by extracting the [release ZIP](https://github.com/gary23w/agent-garrett-plugin/releases/tag/daybreak-v1.3.0). In the directory containing `.agents` and `plugins`, use `codex plugin marketplace add .` as the first command. Sign-in and hosted tools require an internet connection.
 
-Most goal steps need Advanced tooling. Much of `blue-team` also runs on a Standard account.
+For help, see [support](https://agent.garrettstimpson.ca/plugins/support), [privacy](https://agent.garrettstimpson.ca/plugins/privacy) and [terms](https://agent.garrettstimpson.ca/plugins/terms). Keep private evidence and account information out of public issues. The [MIT license](LICENSE) covers the package code. Garrett Stimpson retains the branding rights.
 
-Claude also loads these on its own when a request matches.
-
-## Examples
-
-- “Extract the indicators from this text: suspicious.example and 192.0.2.10. Do not contact them.”
-- “Decode this base64 text: SGVsbG8sIEdhcnJldHQh.”
-- “Calculate the CVSS v3.1 base score for CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H.”
-- “Calculate the network and broadcast addresses for 192.0.2.17/24 without scanning it.”
-- “List my saved Garrett research chats.”
-
-Calling a tool directly, as the first four examples do, needs Advanced tooling. Listing saved research chats works on a Standard account.
-
-## Access and approvals
-
-Your connection is bound to the workspace you approve. The server checks the paid entitlement on every request, including tool discovery and token refresh. A different workspace needs a separate authorization.
-
-The full catalog includes tools that contact external targets, write workspace data, and run remote tasks. Use only authorized targets and review tool calls in your AI client. Some tools require your workspace's configured broker, provider, or integration; listing a tool does not claim its optional service is already configured. Existing client and server approval requirements still apply.
-
-Queued work is pending; read its completed receipt before relying on a result. Cancellation does not undo effects that already happened.
-
-To revoke a connection, open [Connections](https://agent.garrettstimpson.ca/connections) and disconnect that approval. Removing the package from your AI client alone may not revoke an existing grant. Access tokens last one hour; refresh authorization expires after thirty days. Expired or revoked access requires reconnection.
-
-## Privacy policy
-
-The [plugin privacy policy](https://agent.garrettstimpson.ca/plugins/privacy) covers account identity and billing entitlements, OAuth records, submitted tool arguments, tool results, operational receipts, workspace storage, third-party processing, retention, and data-access requests. The plugin does not request complete conversation history. Content explicitly submitted to a tool or a saved Garrett research chat is processed by that feature.
-
-Tool inputs can be sent to the target or upstream service needed by the tool. Do not submit credentials or unrelated personal data. This package contains public connection metadata and branding, with no account data, owner tokens, private reports, or developer-only service URLs.
-
-## Support
-
-Read the [setup and troubleshooting guide](https://agent.garrettstimpson.ca/plugins) or [support information](https://agent.garrettstimpson.ca/plugins/support). Report public bugs in this repository's issue tracker using a redacted error and tool name. Do not post private evidence, account identifiers, personal data, or tokens in public issues.
-
-The hosted service is governed by the [plugin terms](https://agent.garrettstimpson.ca/plugins/terms). The package code is MIT licensed. Agent Garrett branding remains the property of its owner. This is an Agent Garrett integration; OpenAI and Anthropic do not endorse or operate the service.
-
-Directory submissions and approval are separate from the availability of this source package. Do not interpret a downloadable ZIP or repository release as proof of directory approval.
+Garrett Stimpson publishes this marketplace independently on GitHub. OpenAI does not operate or endorse Agent Garrett. A GitHub release does not imply approval in OpenAI’s plugin directory. See [main](https://github.com/gary23w/agent-garrett-plugin/tree/main) for the shared package and [claude](https://github.com/gary23w/agent-garrett-plugin/tree/claude) for the Claude distribution.
